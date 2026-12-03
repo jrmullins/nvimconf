@@ -100,6 +100,25 @@ return {
                     explorer = vim.tbl_extend("force", file_filter, {
                         layout = { layout = { position = "right", width = 25 } },
                     }),
+                    git_status = {
+                        layout = {
+                            layout = {
+                                box = "horizontal",
+                                width = 0.95,
+                                height = 0.95,
+                                {
+                                    box = "vertical",
+                                    border = true,
+                                    title = "{title} {live} {flags}",
+                                    width = 0.25,
+                                    { win = "input", height = 1, border = "bottom" },
+                                    { win = "list", border = "none" },
+                                },
+                                { win = "preview", title = "{preview}", border = true },
+                            },
+                        },
+                        formatters = { file = { filename_first = true } },
+                    },
                 },
             },
             dashboard = {

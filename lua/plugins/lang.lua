@@ -49,12 +49,16 @@ return {
         },
         opts = function()
             local capabilities = require("cmp_nvim_lsp").default_capabilities()
+            local gopls = { analyses = { ST1000 = false } }
+            if vim.uv.cwd():find("/github.com/atolio", 1, true) then
+                gopls["local"] = "github.com/atolio"
+            end
             return {
                 lsp_cfg = {
                     capabilities = capabilities,
                     -- ST1000 (package comment form) is off: most packages
                     -- don't need one, and copyright headers trip it.
-                    settings = { gopls = { analyses = { ST1000 = false } } },
+                    settings = { gopls = gopls },
                 },
                 lsp_keymaps = false,
             }
